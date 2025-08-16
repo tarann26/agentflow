@@ -1,0 +1,136 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Project Setup and Dependencies - Initialize Next.js 14 project with TypeScript, install all dependencies, configure Tailwind CSS, and set up project structure",
+      "files": [
+        "package.json",
+        "tailwind.config.ts",
+        "tsconfig.json",
+        ".env.example",
+        "postcss.config.mjs",
+        "app/globals.css",
+        "next.config.ts",
+        "vitest.config.ts",
+        "tests/setup.ts"
+      ],
+      "test_file": "tests/unit/test_task_1_setup.ts",
+      "architecture_file": "architecture/task-1.md"
+    },
+    {
+      "id": "task-2",
+      "description": "Database Schema and Prisma Setup - Create Prisma schema with models and set up database connection utilities",
+      "files": [
+        "prisma/schema.prisma",
+        "lib/db.ts",
+        "lib/utils.ts"
+      ],
+      "test_file": "tests/unit/test_task_2_database.ts",
+      "architecture_file": "architecture/task-2.md"
+    },
+    {
+      "id": "task-3",
+      "description": "Layout Components - Build the application shell with Header and Sidebar components and root layout",
+      "files": [
+        "components/layout/Header.tsx",
+        "components/layout/Sidebar.tsx",
+        "app/layout.tsx"
+      ],
+      "test_file": "tests/unit/test_task_3_layout.ts",
+      "architecture_file": "architecture/task-3.md"
+    },
+    {
+      "id": "task-4",
+      "description": "shadcn/ui Base Components - Set up shadcn/ui component library and create base UI components",
+      "files": [
+        "components/ui/button.tsx",
+        "components/ui/card.tsx",
+        "components/ui/table.tsx",
+        "components/ui/badge.tsx",
+        "components/ui/alert.tsx",
+        "components/ui/select.tsx"
+      ],
+      "test_file": "tests/unit/test_task_4_ui_components.ts",
+      "architecture_file": "architecture/task-4.md"
+    },
+    {
+      "id": "task-5",
+      "description": "Dashboard Components and Main Page - Build AdoptionChart, MetricsCard, CoachingAlerts, TeamTable and main dashboard page",
+      "files": [
+        "components/dashboard/AdoptionChart.tsx",
+        "components/dashboard/MetricsCard.tsx",
+        "components/dashboard/CoachingAlerts.tsx",
+        "components/dashboard/TeamTable.tsx",
+        "app/page.tsx"
+      ],
+      "test_file": "tests/unit/test_task_5_dashboard.ts",
+      "architecture_file": "architecture/task-5.md"
+    },
+    {
+      "id": "task-6",
+      "description": "API Routes for Metrics and Teams - Create API endpoints for fetching metrics and team data",
+      "files": [
+        "app/api/metrics/route.ts",
+        "app/api/teams/route.ts",
+        "app/api/teams/[id]/route.ts"
+      ],
+      "test_file": "tests/unit/test_task_6_api.ts",
+      "architecture_file": "architecture/task-6.md"
+    },
+    {
+      "id": "task-7",
+      "description": "Teams Drill-Down Page - Build team list page, team detail page, and supporting components",
+      "files": [
+        "app/teams/page.tsx",
+        "app/teams/[id]/page.tsx",
+        "components/teams/MemberList.tsx",
+        "components/teams/ToolBreakdown.tsx",
+        "components/teams/QualityGateStatus.tsx"
+      ],
+      "test_file": "tests/unit/test_task_7_teams.ts",
+      "architecture_file": "architecture/task-7.md"
+    },
+    {
+      "id": "task-8",
+      "description": "Reports Page and Export API - Create reports page with filtering and CSV/PDF export functionality",
+      "files": [
+        "app/reports/page.tsx",
+        "app/api/reports/route.ts",
+        "components/reports/DateRangePicker.tsx",
+        "components/reports/MetricSelector.tsx",
+        "components/reports/ReportPreview.tsx"
+      ],
+      "test_file": "tests/unit/test_task_8_reports.ts",
+      "architecture_file": "architecture/task-8.md"
+    },
+    {
+      "id": "task-9",
+      "description": "Authentication with NextAuth - Configure NextAuth.js, protect routes, and add user session handling",
+      "files": [
+        "app/api/auth/[...nextauth]/route.ts",
+        "lib/auth.ts",
+        "middleware.ts",
+        "app/auth/signin/page.tsx",
+        "components/auth/UserNav.tsx",
+        "components/auth/AuthProvider.tsx"
+      ],
+      "test_file": "tests/unit/test_task_9_auth.ts",
+      "architecture_file": "architecture/task-9.md"
+    },
+    {
+      "id": "task-10",
+      "description": "Polish and Integration - Add seed data, loading states, error boundaries, and final integration",
+      "files": [
+        "prisma/seed.ts",
+        "components/shared/LoadingSpinner.tsx",
+        "components/shared/ErrorBoundary.tsx",
+        "components/shared/EmptyState.tsx",
+        "app/loading.tsx",
+        "app/error.tsx",
+        "app/not-found.tsx"
+      ],
+      "test_file": "tests/unit/test_task_10_polish.ts",
+      "architecture_file": "architecture/task-10.md"
+    }
+  ]
+}

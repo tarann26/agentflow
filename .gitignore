@@ -1,6 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build
+.next/
+out/
+
 # Environment
 .env
 .env.local
+.env*.local
 
 # OS
 .DS_Store
@@ -8,3 +16,16 @@ Thumbs.db
 
 # Claude
 claude.local.md
+CLAUDE.local.md
+
+# Logs
+logs/
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

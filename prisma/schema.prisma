@@ -1,0 +1,80 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Team {
+  id              String           @id @default(cuid())
+  name            String
+  description     String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  users           User[]
+  metrics         Metric[]
+  qualityGates    QualityGate[]
+  coachingSignals CoachingSignal[]
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  teamId    String?
+  team      Team?    @relation(fields: [teamId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Metric {
+  id                  String   @id @default(cuid())
+  teamId              String
+  team                Team     @relation(fields: [teamId], references: [id])
+  date                DateTime
+  toolType            String   // 'copilot' | 'cursor' | 'cline' | 'other'
+  acceptanceRate      Float
+  suggestionsShown    Int
+  suggestionsAccepted Int
+  timeToMerge         Float?   // hours
+  codeChurn           Float?   // percentage
+  createdAt           DateTime @default(now())
+
+  @@index([teamId])
+  @@index([date])
+}
+
+model QualityGate {
+  id              String   @id @default(cuid())
+  teamId          String
+  team            Team     @relation(fields: [teamId], references: [id])
+  date            DateTime
+  testCoverage    Float    // percentage
+  lintingPassRate Float    // percentage
+  securityScore   Float    // 0-100
+  createdAt       DateTime @default(now())
+
+  @@index([teamId])
+  @@index([date])
+}
+
+model CoachingSignal {
+  id             String   @id @default(cuid())
+  teamId         String
+  team           Team     @relation(fields: [teamId], references: [id])
+  type           String   // 'low_adoption' | 'high_rejection' | 'underutilized'
+  severity       String   // 'info' | 'warning' | 'critical'
+  message        String
+  recommendation String
+  resolved       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([teamId])
+  @@index([severity])
+}

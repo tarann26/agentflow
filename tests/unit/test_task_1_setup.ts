@@ -116,9 +116,9 @@ describe('Task 1: Project Setup and Dependencies', () => {
     });
   });
 
-  describe('next.config.ts', () => {
+  describe('next.config.mjs', () => {
     it('should exist', () => {
-      const nextConfigPath = path.join(rootDir, 'next.config.ts');
+      const nextConfigPath = path.join(rootDir, 'next.config.mjs');
       expect(fs.existsSync(nextConfigPath)).toBe(true);
     });
   });

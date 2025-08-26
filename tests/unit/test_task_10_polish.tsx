@@ -218,26 +218,29 @@ describe('Task 10: Polish and Integration', () => {
 
   describe('Error Page (app/error.tsx)', () => {
     it('should render error message', async () => {
-      const Error = (await import('../../app/error')).default;
+      const ErrorPage = (await import('../../app/error')).default;
+      const testError = new globalThis.Error('Test error');
 
-      render(<Error error={new Error('Test error')} reset={vi.fn()} />);
+      render(<ErrorPage error={testError} reset={vi.fn()} />);
 
       expect(screen.getByText(/error/i) || screen.getByText(/wrong/i)).toBeInTheDocument();
     });
 
     it('should have reset button', async () => {
-      const Error = (await import('../../app/error')).default;
+      const ErrorPage = (await import('../../app/error')).default;
+      const testError = new globalThis.Error('Test error');
 
-      render(<Error error={new Error('Test error')} reset={vi.fn()} />);
+      render(<ErrorPage error={testError} reset={vi.fn()} />);
 
       expect(screen.getByRole('button')).toBeInTheDocument();
     });
 
     it('should call reset when button clicked', async () => {
-      const Error = (await import('../../app/error')).default;
+      const ErrorPage = (await import('../../app/error')).default;
+      const testError = new globalThis.Error('Test error');
       const reset = vi.fn();
 
-      render(<Error error={new Error('Test error')} reset={reset} />);
+      render(<ErrorPage error={testError} reset={reset} />);
 
       fireEvent.click(screen.getByRole('button'));
       expect(reset).toHaveBeenCalled();
